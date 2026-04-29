@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        table , tr,th,td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 4px;
+        }
+        table {
+            width: 1000px;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        }
+        ul {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+
+        }
+    </style>
+</head>
+<body>
+<div th:if="${message}">
+    <script>
+        alert(`[[${message}]]`)
+    </script>
+</div>
+    <h1>DAnh sách tác phẩm</h1>
+    <button><a href="/add">Thêm mới tác phẩm</a></button>
+
+<form action="/" method="get">
+    <input type="text" placeholder="search title or artist" name="search" th:value="${search}">
+    <button type="submit">seach</button>
+</form>
+
+    <div th:if="${artworks.size() == 0}">
+            <h2>Hiện chưa có tác phẩm nào trong triển lãm</h2>
+    </div>
+    <table>
+        <tr>
+            <th>STT</th>
+            <th>Title</th>
+            <th>Artist</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="artwork , status : ${artworks}">
+            <td th:text="${status.count + (currentPage * pageSize)}"></td>
+            <td th:text="${artwork.title}"></td>
+            <td th:text="${artwork.artist}"></td>
+            <td th:text="${artwork.date}"></td>
+            <td>
+                <button><a th:href="|/edit/${artwork.id}|">Sửa</a></button>
+                <button><a th:href="|/delete/${artwork.id}|" onclick="return confirm('Bạn có chắc chắn muốn xóa tác phẩm này ko ?')">Xóa</a></button>
+            </td>
+        </tr>
+    </table>
+
+    <ul>
+        <li th:each="page : ${pages}">
+            <a th:href="|/?page=${page-1}&search=${search}|" th:text="${page}"></a>
+        </li>
+    </ul>
+</body>
+</html>
